@@ -1,0 +1,16 @@
+{
+  "name": "示例载体 · 仅供绘图",
+  "sourceFile": "example-plasmid",
+  "length": 6000,
+  "topology": "circular",
+  "warnings": ["此示例使用虚构的注释和坐标，不含 DNA 序列，不可用于实验设计。"],
+  "features": [
+    {"id":"f0","name":"复制起点","type":"rep_origin","direction":0,"segments":[[200,900]],"sourceColor":"#5978b8","sourceVisible":true},
+    {"id":"f1","name":"筛选标记","type":"CDS","direction":-1,"segments":[[1100,1850]],"sourceColor":"#d78655","sourceVisible":true},
+    {"id":"f2","name":"启动子","type":"regulatory","direction":1,"segments":[[2300,2600]],"sourceColor":"#59a78d","sourceVisible":true},
+    {"id":"f3","name":"示例基因","type":"CDS","direction":1,"segments":[[2650,3850]],"sourceColor":"#4380cf","sourceVisible":true},
+    {"id":"f4","name":"终止子","type":"regulatory","direction":1,"segments":[[3900,4200]],"sourceColor":"#cc8d56","sourceVisible":true},
+    {"id":"f5","name":"引物 F（示意）","type":"primer_bind","direction":1,"segments":[[2250,2270]],"sourceColor":"#d54c54","sourceVisible":false},
+    {"id":"f6","name":"引物 R（示意）","type":"primer_bind","direction":-1,"segments":[[4250,4270]],"sourceColor":"#d54c54","sourceVisible":false}
+  ]
+}
