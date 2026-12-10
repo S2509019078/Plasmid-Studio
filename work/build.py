@@ -13,8 +13,8 @@ if (root/'notices.txt').exists():
 weekly=(root/'weekly-report.js').read_text()
 weekly=weekly.replace('</script','<\\/script')
 html=html.replace('</body>','<script>'+weekly+'</script></body>')
-html=html.replace('<title>Plasmid Studio 2.4.7 ·','<title>Plasmid Studio 2.6.1 ·')
-html=html.replace('<span class="version-tag">2.4.7</span>','<span class="version-tag">2.6.1</span>')
+html=html.replace('<title>Plasmid Studio 2.4.7 ·','<title>Plasmid Studio 2.6.2 ·')
+html=html.replace('<span class="version-tag">2.4.7</span>','<span class="version-tag">2.6.2</span>')
 (root.parent/'index.html').write_text(html)
 print('Built index.html')
 

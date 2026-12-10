@@ -324,6 +324,23 @@ function weeklyMarkdown(report) {
   return lines.join('\n');
 }
 
+function weeklyEntriesCSV(report) {
+  const rows = [
+    ['日期', '类型', '状态', '工作内容', '记录与数据'],
+    ...report.entries.map(entry => [
+      entry.date, entry.category,
+      { done: '已完成', doing: '进行中', blocked: '受阻' }[entry.status],
+      entry.title, entry.detail
+    ])
+  ];
+  const cell = value => {
+    let text = String(value ?? '');
+    if (/^\s*[=+\-@]|^[\t\r\n]/.test(text)) text = `'${text}`;
+    return `"${text.replace(/"/g, '""')}"`;
+  };
+  return '\ufeff' + rows.map(row => row.map(cell).join(',')).join('\r\n') + '\r\n';
+}
+
 function weeklySafeFilename(value) {
   return String(value || '实验周报').replace(/[\\/:*?"<>|]+/g, '-').trim().slice(0, 100) || '实验周报';
 }
@@ -514,6 +531,8 @@ function weeklyExport(extension) {
     download(new Blob([weeklyExportHtml(report)], { type: 'text/html;charset=utf-8' }), `${name}.html`);
   } else if (extension === 'md') {
     download(new Blob([weeklyMarkdown(report)], { type: 'text/markdown;charset=utf-8' }), `${name}.md`);
+  } else if (extension === 'csv') {
+    download(new Blob([weeklyEntriesCSV(report)], { type: 'text/csv;charset=utf-8' }), `${name}-工作记录.csv`);
   } else {
     download(new Blob([JSON.stringify({ format: 'plasmid-studio-weekly-report', version: 1, report }, null, 2)], { type: 'application/json;charset=utf-8' }), `${name}.weekly.json`);
   }
@@ -616,7 +635,7 @@ function weeklyDialogMarkup() {
     </div>
     <div class="weekly-dialog-foot">
       <span>周报和草稿保存在此浏览器；用 JSON 档案在其他电脑继续编辑。</span>
-      <div><button type="button" id="weekly-export-json">导出 JSON</button><button type="button" id="weekly-import">导入 JSON</button><button type="button" id="weekly-export-md">Markdown</button><button type="button" id="weekly-export-html" class="primary">导出 HTML</button><button type="button" id="weekly-print">打印 / PDF</button></div>
+      <div><button type="button" id="weekly-export-json">导出 JSON</button><button type="button" id="weekly-import">导入 JSON</button><button type="button" id="weekly-export-csv">工作记录 CSV</button><button type="button" id="weekly-export-md">Markdown</button><button type="button" id="weekly-export-html" class="primary">导出 HTML</button><button type="button" id="weekly-print">打印 / PDF</button></div>
     </div>
   </dialog>
   <input hidden id="weekly-import-input" type="file" accept=".weekly.json,.json">
@@ -697,6 +716,7 @@ function initWeeklyReport() {
   document.getElementById('weekly-capture-figure').onclick = weeklyCaptureFigure;
   document.getElementById('weekly-export-html').onclick = () => weeklyExport('html');
   document.getElementById('weekly-export-md').onclick = () => weeklyExport('md');
+  document.getElementById('weekly-export-csv').onclick = () => weeklyExport('csv');
   document.getElementById('weekly-export-json').onclick = () => weeklyExport('json');
   document.getElementById('weekly-print').onclick = weeklyPrint;
   document.getElementById('weekly-import').onclick = () => document.getElementById('weekly-import-input').click();
