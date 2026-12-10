@@ -120,7 +120,7 @@ function sanitizeWeeklySvg(source) {
 function normalizeWeeklyReport(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw Error('周报文件内容格式无效。');
   const limitText = (value, limit) => String(value ?? '').slice(0, limit);
-  const entries = Array.isArray(input.entries) ? input.entries.slice(0, 100).map(entry => ({
+  const entries = Array.isArray(input.entries) ? input.entries.map(entry => ({
     date: validWeeklyDate(entry?.date) ? entry.date : '',
     category: ['实验','数据分析','构建','设计','讨论','写作','其他'].includes(entry?.category) ? entry.category : '实验',
     status: ['done','doing','blocked'].includes(entry?.status) ? entry.status : 'doing',
